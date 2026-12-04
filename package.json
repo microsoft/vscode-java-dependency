@@ -1212,7 +1212,7 @@
     "@types/vscode": "1.95.0",
     "@vscode/test-electron": "^3.1.0",
     "copy-webpack-plugin": "^14.0.0",
-    "glob": "^13.0.6",
+    "glob": "^15.0.0",
     "mocha": "^12.0.3",
     "ts-loader": "^9.6.2",
     "tslint": "^6.1.3",
