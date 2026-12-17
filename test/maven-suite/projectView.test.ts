@@ -7,6 +7,9 @@ import { Commands, ContainerNode, contextManager, DataNode, DependencyExplorer, 
     INodeData, Jdtls, languageServerApiManager, NodeKind, PackageNode, PackageRootNode, PrimaryTypeNode, ProjectNode } from "../../extension.bundle";
 import { fsPath, printNodes, setupTestEnv, Uris } from "../shared";
 
+// Java extension 1.59 prefixes Maven project names with the group ID.
+const EXPECTED_MAVEN_PROJECT_NAMES = ["my-app", "com.mycompany.app-my-app"];
+
 // tslint:disable: only-arrow-functions
 suite("Maven Project View Tests", () => {
 
@@ -24,7 +27,8 @@ suite("Maven Project View Tests", () => {
         const roots = await explorer.dataProvider.getChildren();
         assert.equal(roots?.length, 1, "Number of root node should be 1");
         const projectNode = roots![0] as ProjectNode;
-        assert.equal(projectNode.name, "my-app", "Project name should be \"my-app\"");
+        assert.ok(EXPECTED_MAVEN_PROJECT_NAMES.includes(projectNode.name),
+            `Unexpected Maven project name: "${projectNode.name}"`);
 
         const projectChildren = await projectNode.getChildren();
         assert.ok(!!projectChildren.find((c: DataNode) => c.name === "pom.xml"));
@@ -71,7 +75,8 @@ suite("Maven Project View Tests", () => {
         const roots = await explorer.dataProvider.getChildren();
         assert.equal(roots?.length, 1, "Number of root node should be 1");
         const projectNode = roots![0] as ProjectNode;
-        assert.equal(projectNode.name, "my-app", "Project name should be \"my-app\"");
+        assert.ok(EXPECTED_MAVEN_PROJECT_NAMES.includes(projectNode.name),
+            `Unexpected Maven project name: "${projectNode.name}"`);
         const projectTreeItem: vscode.TreeItem = await projectNode.getTreeItem();
         assert.ok(projectTreeItem.resourceUri !== undefined, "Project tree item should have resourceUri");
 
@@ -194,7 +199,8 @@ suite("Maven Project View Tests", () => {
         assert.ok(workspaceFolders, `There should be valid workspace folders`);
         const projects = await Jdtls.getProjects(workspaceFolders![0].uri.toString());
         assert.equal(projects?.length, 1, "project's length should be 1");
-        assert.equal(projects![0].name, "my-app", "project should be my-app");
+        assert.ok(EXPECTED_MAVEN_PROJECT_NAMES.includes(projects![0].name),
+            `Unexpected Maven project name: "${projects![0].name}"`);
     });
 
     test("Can execute command java.getPackageData correctly", async function() {
