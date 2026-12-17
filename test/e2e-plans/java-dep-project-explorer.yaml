@@ -227,8 +227,8 @@ steps:
   - id: "verify-nested-java-project-remains"
     action: "wait 1 seconds"
     verifyTreeItem:
+      # Java extension 1.59 may prefix Maven project names with the group ID.
       name: "my-app"
-      exact: true
       count: 1
       level: 2
       inView: "Java Projects"
