@@ -39,7 +39,6 @@ steps:
     action: "executeVSCodeCommand javaProjectExplorer.focus"
     verifyTreeItem:
       name: "my-app"
-      exact: true
       inView: "Java Projects"
     timeout: 30
 
@@ -82,8 +81,8 @@ steps:
   - id: "expand-maven-parent-workspace"
     action: "expandTreeItem multi-module"
     verifyTreeItem:
+      # Java extension 1.59 may prefix Maven project names with the group ID.
       name: "de.myorg.myservice"
-      exact: true
       level: 2
       inView: "Java Projects"
     timeout: 30
